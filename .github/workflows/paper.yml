@@ -1,0 +1,65 @@
+name: paper
+
+# Paper-trading copy of stock-desk: runs the US pipeline on GitHub (no laptop needed) and publishes a small,
+# guest-safe paper/latest.json to the `paper-results` branch for Claude's paper-book task to read.
+# No secrets, no alerts, no deploy, never places orders.
+on:
+  schedule:
+    # ~16:20, 19:20, 22:20 Helsinki. Winter (UTC+2) = 14, 17, 20 UTC; summer (UTC+3) = 13, 16, 19 UTC.
+    # Both sets run; an extra run just republishes fresher results.
+    - cron: '17 13,14,16,17,19,20 * * 1-5'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TZ: Europe/Helsinki
+      MARKETS: US
+      RUN_SLOT: paper
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+
+      - name: Restore price cache (Parquet)
+        uses: actions/cache/restore@v6
+        with:
+          path: data
+          key: paper-prices-${{ github.run_id }}
+          restore-keys: paper-prices-
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Run pipeline (US only)
+        run: ./run_all.sh
+
+      - name: Save price cache
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: data
+          key: paper-prices-${{ github.run_id }}
+
+      - name: Build guest-safe paper/latest.json
+        run: python paper/export_latest.py results.json /tmp/out/latest.json
+
+      - name: Publish to paper-results branch
+        run: |
+          cd /tmp/out
+          git init -q -b paper-results
+          git add latest.json
+          git -c user.name="paper-bot" -c user.email="paper-bot@users.noreply.github.com" commit -qm "paper results $(date -u +%F_%H%MZ)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" paper-results
