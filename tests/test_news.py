@@ -103,3 +103,10 @@ def test_guest_hides_headlines_naming_a_holding():
     assert 'Nvidia' not in html and 'hidden' in html
     m={'warning':True,'reasons':['QQQ -3.0% on the day'],'headline':'Nvidia leads tech rout','url':'https://x','source':'cnbc.com'}
     assert 'Nvidia' not in GV.market_banner(m,True,{'ARM':{}},{'NVDA':{}},name) and 'Nvidia' in GV.market_banner(m,False,{},{},name)
+
+def test_market_warning_only_uses_the_last_24_hours():
+    run=dt.datetime(2026,12,9,14,25,tzinfo=U); cut=NW.market_cutoff(run)
+    assert cut==dt.datetime(2026,12,8,14,25,tzinfo=U)
+    old={'title':'Stocks Slump as the Rout in Tech and Bitcoin Deepens','url':'https://www.nasdaq.com/x','source':'nasdaq.com','published':dt.datetime(2026,12,5,0,24,tzinfo=U)}
+    assert not NW.market_check([old],cut)['warning']                       # 5 Dec headline no longer shown on 8-9 Dec
+    assert NW.market_check([dict(old,published=run-dt.timedelta(hours=3))],cut)['warning']

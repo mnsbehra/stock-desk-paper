@@ -7,6 +7,8 @@ Fundamentals are cached weekly in data/recovery_fund.json (data/ is in the Actio
 fails its criterion: nothing is guessed. Run after s2_analyze.py: writes data/recovery.json for s3_dashboard.py."""
 import json, os, re, time, datetime as dt, html
 import numpy as np
+from common import tlink, sector_code, sector_legend
+import analysts as AN
 
 CRITERIA=('below_high','trend_up','news','pe','results','cash','growth')
 LABEL={'below_high':'≥50% below high','trend_up':'trending up','news':'news ok','pe':'healthy P/E','results':'results ok',
@@ -204,9 +206,9 @@ def split(rows,c):
     return full,near
 
 # ------------------------------------------------------------ rendering (owner and guest; guest drops held names)
-COLS=[('ticker','ticker'),('name','name'),('sector','sector'),('close','price'),('hi52','52w high'),('lo52','52w low'),('below_hi_pct','% below high'),
+COLS=[('ticker','ticker'),('name','name'),('sector','sector'),('analysts','analysts'),('news_txt','news'),('close','price'),('hi52','52w high'),('lo52','52w low'),('below_hi_pct','% below high'),
       ('above_lo_pct','% off low'),('trend','trend'),('pe_txt','P/E (sector median)'),('rev_txt','revenue y/y'),('eps_txt','EPS y/y'),('cash_txt','net cash (debt)'),
-      ('fcf_txt','FCF TTM'),('news_txt','news'),('reason','reason for the fall'),('score','criteria'),('failed_txt','failed')]
+      ('fcf_txt','FCF TTM'),('reason','reason for the fall'),('score','criteria'),('failed_txt','failed')]
 def money(v,cur='USD'):
     if v is None: return 'n/a'
     a=abs(v); s='-' if v<0 else ''
@@ -221,25 +223,25 @@ def cells(r,cur='USD'):
             'rev_txt':rv,'eps_txt':ep,'cash_txt':money(m.get('net_cash'),cur),'fcf_txt':money(m.get('fcf'),cur),
             'news_txt':r['news'].get('tag','unchecked')+(f": {r['news']['reason']}" if r['news'].get('reason') else ''),
             'score':f"{r['passed']}/7",'failed_txt':'; '.join(f"{LABEL[k]}: {v['why']}" for k,v in r['checks'].items() if not v['ok']) or '–'}
-def render(rec,guest,held,safe_text=lambda s:s):
+def render(rec,guest,held,safe_text=lambda s:s,an=None):
     """HTML for the Recovery tab. guest: held tickers removed and headlines naming a holding hidden (leak guard)."""
     e=html.escape
     if not rec: return "<h2>Recovery watch</h2><p class=note>No recovery data this run.</p>"
     def tbl(rows):
         rows=[r for r in rows if not (guest and r['ticker'] in held)]
         if not rows: return "<p class=note>None today.</p>"
-        h="".join(f"<th>{e(n)}</th>" for _,n in COLS); b=""
+        h="".join(f"<th{' class=stk' if k=='ticker' else ''}>{e(n)}</th>" for k,n in COLS); b=""
         for r in rows:
-            r={**r,**cells(r,rec.get('currency','USD'))}
-            b+="<tr>"+"".join(f"<td>{e('n/a' if r.get(k) is None else (f'{r[k]:,.2f}' if isinstance(r[k],float) else str(r[k])))}</td>" for k,_ in COLS)+"</tr>"
+            r={**r,**cells(r,rec.get('currency','USD')),'analysts':AN.cell(an,r['ticker'],rec.get('currency','USD'))}
+            b+="<tr>"+"".join(f"<td title='{e(str(r[k]))}'>{e(sector_code(r[k]))}</td>" if k=='sector' and r.get(k) else f"<td{' class=stk' if k=='ticker' else ''}>{tlink(r[k]) if k=='ticker' else e('n/a' if r.get(k) is None else (f'{r[k]:,.2f}' if isinstance(r[k],float) else str(r[k])))}</td>" for k,_ in COLS)+"</tr>"
         li=""
         for r in rows:
             hd=r['news'].get('headline'); url=r['news'].get('url')
             if not hd: continue
             if guest and not safe_text(hd): hd,url='(headline hidden on the guest page)',None
             a=f"<a href='{e(url)}'>{e(hd)}</a>" if url else e(hd)
-            li+=f"<li><b>{e(r['ticker'])}</b> {e(r['news'].get('tag',''))}: {a} <span class=src>{e(r['news'].get('source') or '')} · {e(r['news'].get('published') or '')}</span></li>"
-        return f"<div class=tw><table><tr>{h}</tr>{b}</table></div>"+(f"<ul>{li}</ul>" if li else '')
+            li+=f"<li><b>{tlink(r['ticker'])}</b> {e(r['news'].get('tag',''))}: {a} <span class=src>{e(r['news'].get('source') or '')} · {e(r['news'].get('published') or '')}</span></li>"
+        return f"<div class=tw><table><tr>{h}</tr>{b}</table></div><div class=note>Sectors: {e(sector_legend(r.get('sector') for r in rows))}</div>"+(f"<ul>{li}</ul>" if li else '')
     c=rec['config']
     rules=(f"Index stocks at least {c['min_below_high_pct']:g}% below their 52-week closing high that pass: trending up (close above the 20- and 50-day, "
            f"50-day higher than {c['sma50_slope_days']} sessions ago, at least +{c['min_above_low_pct']:g}% off the 52-week low, higher low over {c['higher_low_days']} sessions); "
@@ -248,7 +250,7 @@ def render(rec,guest,held,safe_text=lambda s:s):
            f"net cash, or current ratio over {c['min_current_ratio']:g} with debt/equity under {c['max_debt_to_equity']:g}, and positive free cash flow; "
            f"revenue growing y/y with higher forward EPS (analyst estimate) or revenue up y/y in each of the last 4 quarters. Missing data = n/a = fail.")
     return (f"<h2>Recovery watch</h2><div class=pend><b>Watch list only.</b> No sizing, no orders, no trading alerts; it does not change the swing rules. {e(NOTE)}</div>"
-            f"<div class=note>{e(rules)} Data {e(rec.get('data_date',''))}; fundamentals: {e(rec.get('sources',''))}. Checked {rec.get('checked',0)} stocks at least {c['min_below_high_pct']:g}% down.</div>"
+            f"<div class=note>{e(rules)} Data {e(rec.get('data_date',''))}; fundamentals: {e(rec.get('sources',''))}. Checked {rec.get('checked',0)} stocks at least {c['min_below_high_pct']:g}% down. {e(AN.NOTE)}</div>"
             f"<h2>Pass all 7</h2>{tbl(rec['full'])}<h2>Near misses ({c['near_miss_min']}-6 of 7)</h2>{tbl(rec['near'])}")
 
 # ------------------------------------------------------------ fetching (best-effort, cached weekly)

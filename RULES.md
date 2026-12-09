@@ -307,3 +307,17 @@ Backtest and Market tabs, prices in ₹. Code: `india.py` (settings, universe), 
 - **Backtest:** `python backtest/bt_data_in.py && python backtest/india_bt.py` (section "India market" in
   results/backtest.md): same simulator, costs and calendar periods as the US test.
 
+
+## 11. Market screens (display only; `screens.py`, `screens_view.py`)
+
+Three extra tabs for US (S&P 500 + Nasdaq-100, deduplicated) and India (Nifty 500), on the owner and the public guest page, plus a top-5 summary of each near the bottom of the Swing tab. They are market data and watchlists only: never used by the rules, the ranking, the sizing or the alerts, and nothing is ordered. The guest page removes held names and renumbers the ranks. Free data only (Yahoo prices in the run's cache, Yahoo analyst consensus via `analysts.py`).
+
+11.1 **Most traded.** All names, ranked by average daily share volume over the last 20 sessions. Also shown: latest-day volume, average traded value per day (close × volume, 20 sessions; $ or ₹ crore), price and sector.
+
+11.2 **Analyst upside.** Ranked by % upside from the last close to the Yahoo mean analyst price target, best first. Only names with at least 5 analysts. Analyst text as elsewhere (rating, mean, count, target). `analysts.py` fetches the whole screen universe in chunks of 100 with a 2-second pause, 4 at a time, backoff 20 s then 60 s, and reuses good results for 20 hours (about one full pass a day). A failed refresh keeps the last good value for up to 7 days, else '–'.
+
+11.3 **Breakout watch** (watchlist, not a signal). From month-end closes (the current month left out):
+- Base: the longest stretch of month-end closes ending last month whose highest close is at most 2× its lowest close (range width ≤ 100%). It must be at least 5 years (60 months).
+- Qualifies when today's close is between 15% below and 5% above the base's highest close (range high), and above its 50-day average.
+- Score 0-100 = 40 × (1 − % below range high / 15; full 40 at or above the high) + 25 × (1 − range width / 100%) + 15 × min(1, (years in base − 5) / 5) + 20 × min(1, max(0, (50-day avg volume / 1-year avg volume − 1) / 0.5)).
+- The top 50 by score are shown per market, with years in range, range low and high, width, % vs range high, base trend (%/year, log fit) and the volume ratio. A range top often acts as resistance; only a monthly close above it on rising volume confirms a breakout.

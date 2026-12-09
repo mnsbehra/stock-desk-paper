@@ -5,6 +5,8 @@ import html, json, os
 import guest_view as GV
 import india as IN
 import recovery as RC
+from common import tlink, to_end, after
+import analysts as AN
 e=html.escape
 GUEST_OK=('PENDING','BLOCKED: earnings','BLOCKED: RED light','BLOCKED: repeat filter','BLOCKED: within','BLOCKED: bad news','BLOCKED: news-driven')
 def guest_status(s):
@@ -22,7 +24,7 @@ SWITCH_CSS=("input[name=mkt]{display:none} input[name=mkt]+label{display:inline-
             "cursor:pointer;font-weight:700;background:#fff} input[name=mkt]:checked+label{background:#222;color:#fff} .mkt{display:none} "
             "#m_us:checked~#mk_us,#m_in:checked~#mk_in{display:block} ")
 def lab(t,names): n=names.get(t); return f"{IN.nse(t)} ({n})" if n else IN.nse(t)
-def render(RI,RCI,BTI,guest,table,has_chart=True):
+def render(RI,RCI,BTI,guest,table,has_chart=True,an=None,screens=()):
     """RI: data/in/results.json; RCI: data/in/recovery.json; BTI: results/india_backtest.json (any may be None)."""
     if not RI: return "<h2>India</h2><p class=note>No India run yet. The next run fills this view.</p>"
     names={}; nsym=lambda t:IN.nse(t)
@@ -32,12 +34,14 @@ def render(RI,RCI,BTI,guest,table,has_chart=True):
     rows=[]
     for r in RI['setups']:
         if guest and IN.nse(r['ticker']) in held: continue
-        x=dict(r,ticker=nsym(r['ticker']),agree=', '.join(r['agree']),news=GV.news_cell(r))
+        x=dict(r,ticker=nsym(r['ticker']),agree=', '.join(r['agree']),news=GV.news_cell(r),analysts=AN.cell(an,r['ticker'],'INR'))
         if guest: x['status']=guest_status(r['status'])
         rows.append(x)
     rows=GV.ranked(rows)
-    cols=['rank_label','flag','ticker','name','sector','rule','repeats','entry','stop','stop_pct']+([] if guest else ['inr','eur','shares','risk_eur'])+['first_profit','agree','hi52','lo52','below_hi_pct','above_lo_pct','earnings','news','status']
-    hdr=['rank','','ticker','company','sector','rule','repeats worked/counted (6 months)','entry ₹','stop ₹','stop %']+([] if guest else ['size ₹','size €','shares (whole)','risk €'])+['first profit ₹','rules agreeing','52-wk high','52-wk low','% below high','% above low','earnings','news (last %d trading days)'%RI['news'].get('lookback_tdays',3),'status']
+    cols=['rank_label','flag','ticker','name','sector','rule','repeats','entry','stop','stop_pct']+([] if guest else ['inr','eur','shares','risk_eur'])+['first_profit','hi52','lo52','below_hi_pct','above_lo_pct','analysts','agree','earnings','news','status']
+    hdr=['rank','','ticker','company','sector','rule','repeats worked/counted (6 months)','entry ₹','stop ₹','stop %']+([] if guest else ['size ₹','size €','shares (whole)','risk €'])+['first profit ₹','52-wk high','52-wk low','% below high','% above low','analysts','rules agreeing','earnings','news (last %d trading days)'%RI['news'].get('lookback_tdays',3),'status']
+    cols,hdr=to_end(cols,hdr)   # rule, then repeats, last
+    cols,hdr=after(cols,hdr,'sector',('analysts','news'))   # analysts and news next to the sector
     watch=("<div class=pend><b>India is WATCH ONLY.</b> India stays watch only by the owner's decision (backtest: results/backtest.md, India market), so these setups are ranked and "
            "sized for reference only: no alerts, and they never count against the US book. "+("" if guest else "Check that your broker offers NSE stocks before acting on any of them. ")+"</div>") if RI.get('watch_only') else ''
     pend="" if RI['bar_final'] else f"<div class=pend><b>Intraday run.</b> {e(RI['bar_note'])}</div>"
@@ -48,18 +52,19 @@ def render(RI,RCI,BTI,guest,table,has_chart=True):
     NWS=RI['news']; HO=({IN.nse(t):v for t,v in RI.get('holdings',{}).items()},{})
     nm_of=lambda t:next((r.get('name') for r in RI['setups'] if IN.nse(r['ticker'])==t),None)
     news_html=(f"<h3>News on the ranked setups</h3><div class=note>Sources: {e(NWS.get('sources',''))}; opinion and promo headlines ignored. Bad news blocks the setup; negative -{NWS.get('penalty',30):g}, positive +{NWS.get('bonus',10):g}. Window since {e(str(NWS.get('since_utc')))}. Keyword rules, so read the headline yourself.</div>"
-               +GV.news_list(rows,guest,*HO,nm_of)) if NWS.get('enabled') else ''
+               +GV.news_list(rows,guest,*HO,nm_of,link=lambda t:tlink(t,market='IN'))) if NWS.get('enabled') else ''
     swing=(f"{watch}{pend}<div class=light style='background:{col}'><b>{L['today']}</b>{' (pending close)' if L.get('pending') else ''} — Nifty 50 {L['NIFTY']:,} vs 50-day {L['NIFTY_sma50']:,} (20-day {L['NIFTY_sma20']:,}); India VIX {L.get('INDIAVIX')}.<br>Verdict: <b>{verdict}</b></div>"
-           f"{GV.market_banner(NWS.get('market'),guest,*HO,nm_of)}{GV.strong_banner(rows,L['today'],guest,lambda t:t,S['red_rule_text']) if not RI.get('watch_only') else ''}"
-           f"<h2>India setups today, ranked</h2>{acct}{table(rows,cols,hdr)}<div class=note>{RI.get('signals_today',0)} rule signals today; the best 25 are shown. Exits: {e(S['exits_text'])}</div>{news_html}"
+           f"{GV.market_banner(NWS.get('market'),guest,*HO,nm_of)}{GV.strong_banner(rows,L['today'],guest,lambda t:t,S['red_rule_text'],link=lambda t:tlink(t,market='IN')) if not RI.get('watch_only') else ''}"
+           f"<h2>India setups today, ranked</h2>{acct}{table(rows,cols,hdr,market='IN')}<div class=note>{e(AN.NOTE)}</div><div class=note>{RI.get('signals_today',0)} rule signals today; the best 25 are shown. Exits: {e(S['exits_text'])}</div>{news_html}"
            f"<h2>Sector heat map</h2>{table(RI.get('sectors',[]),['sector','names','w1_pct','m1_pct','above_50d_pct','in_uptrend_pct','setups_today','setups_5d'],['sector','liquid names','1-week median %','1-month median %','% above 50-day','% in uptrend','setups today','setups last 5 days'])}")
     tabs=[('sw','Swing',swing)]
     if not guest:
-        hr=[dict(h,ticker=IN.nse(t),next_profit=(f"{h['next_profit']['name']} @ {h['next_profit']['price']}" if h.get('next_profit') else None)) for t,h in RI.get('holdings',{}).items()]
-        tabs.append(('ho','Holdings',"<h2>India swing holdings</h2>"+(table(hr,['ticker','shares','cost_inr','close','pnl_pct','value_inr','value_eur','stop','to_stop_pct','next_profit','days_held','earnings','status'],
-                     ['ticker','shares','cost ₹','close ₹','P&L %','value ₹','value €','stop ₹','to stop %','next profit booking','days held','earnings','status']) if hr else
+        hr=[dict(h,ticker=IN.nse(t),analysts=AN.cell(an,t,'INR'),next_profit=(f"{h['next_profit']['name']} @ {h['next_profit']['price']}" if h.get('next_profit') else None)) for t,h in RI.get('holdings',{}).items()]
+        tabs.append(('ho','Holdings',"<h2>India swing holdings</h2>"+(table(hr,['ticker','shares','cost_inr','close','pnl_pct','value_inr','value_eur','stop','to_stop_pct','next_profit','analysts','days_held','earnings','status'],
+                     ['ticker','shares','cost ₹','close ₹','P&L %','value ₹','value €','stop ₹','to stop %','next profit booking','analysts','days held','earnings','status'],market='IN') if hr else
                      "<p class=note>No India holdings. Add them in portfolio.yml under india > holdings (ticker as the NSE symbol, shares, cost in ₹, purchase_date) to get the same stops and exits as the US book.</p>")))
-    tabs.append(('rc','Recovery',RC.render(RCI,guest,set(RI.get('holdings',{})))))
+    tabs.append(('rc','Recovery',RC.render(RCI,guest,set(RI.get('holdings',{})),an=an)))
+    tabs+=list(screens or ())   # Most traded / Analyst upside / Breakout watch (screens_view.py)
     if BTI:
         PN={'in_sample':'First 7 years','out_of_sample':'Last 3 years','full':'Full 10 years'}
         br=[]

@@ -132,7 +132,7 @@ if CFG.news_filter and RK:
         for t in top:
             it,ok=got[t]
             NEWS[t]=dict(NW.summarize(it,IN.nse(t),als[t],NCUT,[(IN.nse(o),als[o]) for o in top if o!=t]) if ok else {'tag':'unchecked','reason':'news feed unavailable'},sources=ok)
-        MKT=NW.market_check(got['NIFTY'][0],NCUT,R['light']['NIFTY_1d_pct'],None,vix)
+        MKT=NW.market_check(got['NIFTY'][0],NW.market_cutoff(),R['light']['NIFTY_1d_pct'],None,vix)
         k_=len(top); RKc=RL.rank_order([RL.apply_news(x,NEWS.get(x['ticker']),CFG) for x in RK[:k_]]); rest=RK[k_:]
         for i,x in enumerate(rest): x['rank']=k_+i+1
         RK=RKc+rest

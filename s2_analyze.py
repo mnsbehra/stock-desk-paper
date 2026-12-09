@@ -253,7 +253,7 @@ if CFG.news_filter:
             it,ok=got[t]
             NEWS[t]=dict(NW.summarize(it,t,als[t],NCUT,[(o,als[o]) for o in top if o!=t]) if ok else {'tag':'unchecked','reason':'news feeds unavailable'},sources=ok)
         spy1=float((C.SPY.dropna().iloc[-1]/C.SPY.dropna().iloc[-2]-1)*100)
-        MKT=NW.market_check(got['SPY'][0]+got['QQQ'][0],NCUT,R['light']['QQQ_1d_pct'],spy1,vix_now)
+        MKT=NW.market_check(got['SPY'][0]+got['QQQ'][0],NW.market_cutoff(),R['light']['QQQ_1d_pct'],spy1,vix_now)
         n_=len(top); RKc=RL.rank_order([RL.apply_news(x,NEWS.get(x['ticker']),CFG) for x in RK[:n_]]); rest=RK[n_:]
         for i,x in enumerate(rest): x['rank']=n_+i+1
         RK=RKc+rest

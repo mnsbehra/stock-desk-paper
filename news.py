@@ -157,6 +157,10 @@ def summarize(items,ticker,names,cutoff_utc,others=()):
 MACRO_BAD=re.compile(r"emergency (?:rate )?(?:cut|hike|meeting|move|action)|circuit breaker|(?:market|trading)[- ]wide halt|\bmarket crash|black (?:monday|friday)|"
                      r"\b(?:stocks|wall street|s&p(?: ?500)?|nasdaq|dow|markets?|equities)\b[^.]{0,40}\b(?:plunge\w*|plummet\w*|tumbl\w*|rout|crash\w*|sell-?off|worst (?:day|week|month))|"
                      r"\bbank (?:run|failure|collapse)|\b(?:us|u\.s\.) (?:debt )?default\b",re.I)
+MARKET_NEWS_HOURS=24   # market warning: macro headlines from the last 24 hours before the run only (per-ticker news keeps news_lookback_tdays)
+def market_cutoff(now_utc=None):
+    """Cutoff for the market news warning: run time minus MARKET_NEWS_HOURS, so the banner refreshes every day."""
+    return (now_utc or dt.datetime.now(dt.timezone.utc))-dt.timedelta(hours=MARKET_NEWS_HOURS)
 def market_check(items,cutoff_utc,q1d=None,s1d=None,vix=None,big_drop=2.5):
     """Market banner: a macro headline from an allowed source in the window, or a big index drop / VIX over 30 in the data."""
     hits=[it for it in items if it.get('published') and it['published']>=cutoff_utc and MACRO_BAD.search(it['title']) and not PROMO.search(it['title'])]

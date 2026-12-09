@@ -27,4 +27,6 @@ if [ "$M" != "US" ]; then
   $PY in_analyze.py || echo "india analysis failed"
   $PY recovery.py --market IN || true
 fi
+$PY screens.py || true   # Most traded / Breakout watch screens (display only, RULES.md 11)
+$PY analysts.py || true   # analyst consensus for the dashboard tickers (display only)
 $PY s3_dashboard.py

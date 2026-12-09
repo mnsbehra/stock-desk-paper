@@ -94,7 +94,7 @@ def _ri():
             'light':{'today':'GREEN','NIFTY':26000.0,'NIFTY_sma50':24000.0,'NIFTY_sma20':25500.0,'INDIAVIX':14.0,'pending':False},
             'sizing':{'account_eur':10000,'account_inr':1007500,'max_positions':5,'red_rule_text':'RED: only STRONG','share_decimals':0,'exits_text':'x','min_price_inr':50,'min_traded_value_inr':25e7,'formula':'f','repeat_text':'r'},
             'fx':{'ecb_date':'2026-12-07','EUR_INR':100.75},'news':{'enabled':True,'lookback_tdays':3,'market':{'warning':False}},'setups':[row],'holdings':{},'sectors':[],'heartbeat':{'last_run':'x','slot':'in-close'}}
-def _table(rows,cols,hdr=None,cellstyle=None):
+def _table(rows,cols,hdr=None,cellstyle=None,market=None):
     return "<table><tr>"+"".join(f"<th>{c}</th>" for c in (hdr or cols))+"</tr>"+"".join("<tr>"+"".join(f"<td>{r.get(c)}</td>" for c in cols)+"</tr>" for r in rows)+"</table>"
 
 def test_india_view_owner_and_guest():
