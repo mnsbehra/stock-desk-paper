@@ -1,0 +1,455 @@
+{
+ "run_at": "2026-12-19 00:54:37 EET",
+ "data_date": "2026-12-18",
+ "bar_final": true,
+ "bar_note": "Prices are the finished US close of 2026-12-18.",
+ "light": {
+  "today": "RED",
+  "prev_session": "RED",
+  "QQQ": 677.9,
+  "QQQ_sma50": 678.13,
+  "QQQ_sma20": 648.34,
+  "SPY": 727.39,
+  "SPY_sma50": 742.0,
+  "QQQ_1d_pct": 1.57,
+  "VIX": 17.39,
+  "pending": false
+ },
+ "strong": [
+  "SAIC",
+  "DIS",
+  "AMGN",
+  "ELAN",
+  "LYV",
+  "EXLS",
+  "USFD",
+  "G",
+  "EXEL",
+  "V"
+ ],
+ "setups": [
+  {
+   "ticker": "SAIC",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 152.44,
+   "stop": 141.01,
+   "stop_pct": -7.5,
+   "first_profit": 175.31,
+   "agree": [
+    "C",
+    "factor top 20%",
+    "cycle up",
+    "RSI(2) oversold"
+   ],
+   "earnings": "2027-03-15",
+   "status": "OK",
+   "rank": 1
+  },
+  {
+   "ticker": "DIS",
+   "sector": "Communication Services",
+   "rule": "D",
+   "entry": 129.12,
+   "stop": 119.44,
+   "stop_pct": -7.5,
+   "first_profit": 148.49,
+   "agree": [
+    "B",
+    "factor top 20%",
+    "cycle up",
+    "RSI(2) oversold"
+   ],
+   "earnings": "2027-02-01",
+   "status": "OK",
+   "rank": 2
+  },
+  {
+   "ticker": "AMGN",
+   "sector": "Health Care",
+   "rule": "D",
+   "entry": 475.54,
+   "stop": 439.87,
+   "stop_pct": -7.5,
+   "first_profit": 546.87,
+   "agree": [
+    "A",
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-02",
+   "status": "BLOCKED: 50% invested cap (RED)",
+   "rank": 3
+  },
+  {
+   "ticker": "ELAN",
+   "sector": "Health Care",
+   "rule": "D",
+   "entry": 27.09,
+   "stop": 25.06,
+   "stop_pct": -7.5,
+   "first_profit": 31.15,
+   "agree": [
+    "B",
+    "factor top 20%",
+    "cycle up",
+    "RSI(2) oversold"
+   ],
+   "earnings": "2027-02-23",
+   "status": "BLOCKED: 50% invested cap (RED)",
+   "rank": 4
+  },
+  {
+   "ticker": "LYV",
+   "sector": "Communication Services",
+   "rule": "D",
+   "entry": 190.57,
+   "stop": 176.28,
+   "stop_pct": -7.5,
+   "first_profit": 219.16,
+   "agree": [
+    "B",
+    "factor top 20%",
+    "cycle up",
+    "RSI(2) oversold"
+   ],
+   "earnings": "2027-02-18",
+   "status": "BLOCKED: 50% invested cap (RED)",
+   "rank": 5
+  },
+  {
+   "ticker": "EXLS",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 44.59,
+   "stop": 41.25,
+   "stop_pct": -7.5,
+   "first_profit": 51.28,
+   "agree": [
+    "A",
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-23",
+   "status": "BLOCKED: 50% invested cap (RED)",
+   "rank": 6
+  },
+  {
+   "ticker": "USFD",
+   "sector": "Consumer Staples",
+   "rule": "D",
+   "entry": 110.25,
+   "stop": 101.98,
+   "stop_pct": -7.5,
+   "first_profit": 126.79,
+   "agree": [
+    "B",
+    "factor top 20%",
+    "cycle up",
+    "RSI(2) oversold"
+   ],
+   "earnings": "2027-02-11",
+   "status": "BLOCKED: 50% invested cap (RED)",
+   "rank": 7
+  },
+  {
+   "ticker": "G",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 42.88,
+   "stop": 39.66,
+   "stop_pct": -7.5,
+   "first_profit": 49.31,
+   "agree": [
+    "C",
+    "factor top 20%",
+    "cycle up",
+    "RSI(2) oversold"
+   ],
+   "earnings": "2027-02-04",
+   "status": "BLOCKED: 50% invested cap (RED)",
+   "rank": 8
+  },
+  {
+   "ticker": "EXEL",
+   "sector": "Health Care",
+   "rule": "D",
+   "entry": 68.42,
+   "stop": 63.29,
+   "stop_pct": -7.5,
+   "first_profit": 78.68,
+   "agree": [
+    "A",
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-09",
+   "status": "BLOCKED: 50% invested cap (RED)",
+   "rank": 9
+  },
+  {
+   "ticker": "V",
+   "sector": "Financials",
+   "rule": "D",
+   "entry": 428.21,
+   "stop": 396.09,
+   "stop_pct": -7.5,
+   "first_profit": 492.44,
+   "agree": [
+    "A",
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-01-26",
+   "status": "BLOCKED: 50% invested cap (RED)",
+   "rank": 10
+  },
+  {
+   "ticker": "P",
+   "sector": "Information Technology",
+   "rule": "D",
+   "entry": 133.66,
+   "stop": 123.64,
+   "stop_pct": -7.5,
+   "first_profit": 153.71,
+   "agree": [
+    "C",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-24",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 11
+  },
+  {
+   "ticker": "NTAP",
+   "sector": "Information Technology",
+   "rule": "D",
+   "entry": 198.07,
+   "stop": 183.21,
+   "stop_pct": -7.5,
+   "first_profit": 227.78,
+   "agree": [
+    "C",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-03-04",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 12
+  },
+  {
+   "ticker": "UHS",
+   "sector": "Health Care",
+   "rule": "D",
+   "entry": 187.34,
+   "stop": 173.29,
+   "stop_pct": -7.5,
+   "first_profit": 215.44,
+   "agree": [
+    "B",
+    "cycle up"
+   ],
+   "earnings": "2027-02-24",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 13
+  },
+  {
+   "ticker": "SN",
+   "sector": "Consumer Discretionary",
+   "rule": "D",
+   "entry": 253.02,
+   "stop": 234.04,
+   "stop_pct": -7.5,
+   "first_profit": 290.97,
+   "agree": [
+    "C",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-10",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 14
+  },
+  {
+   "ticker": "HPQ",
+   "sector": "Information Technology",
+   "rule": "D",
+   "entry": 29.85,
+   "stop": 27.61,
+   "stop_pct": -7.5,
+   "first_profit": 34.33,
+   "agree": [
+    "C",
+    "cycle up"
+   ],
+   "earnings": "2027-02-23",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 15
+  },
+  {
+   "ticker": "MANH",
+   "sector": "Information Technology",
+   "rule": "D",
+   "entry": 241.75,
+   "stop": 223.62,
+   "stop_pct": -7.5,
+   "first_profit": 278.01,
+   "agree": [
+    "C",
+    "RSI(2) oversold",
+    "RSI(14) oversold"
+   ],
+   "earnings": "2027-02-02",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 16
+  },
+  {
+   "ticker": "CACI",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 720.67,
+   "stop": 666.62,
+   "stop_pct": -7.5,
+   "first_profit": 828.77,
+   "agree": [
+    "B",
+    "factor top 20%"
+   ],
+   "earnings": "2027-01-20",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 17
+  },
+  {
+   "ticker": "GWW",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 1427.24,
+   "stop": 1320.2,
+   "stop_pct": -7.5,
+   "first_profit": 1641.33,
+   "agree": [
+    "B",
+    "factor top 20%"
+   ],
+   "earnings": "2027-02-02",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 18
+  },
+  {
+   "ticker": "COKE",
+   "sector": "Consumer Staples",
+   "rule": "D",
+   "entry": 223.96,
+   "stop": 207.16,
+   "stop_pct": -7.5,
+   "first_profit": 257.55,
+   "agree": [
+    "B",
+    "factor top 20%"
+   ],
+   "earnings": "2027-02-17",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 19
+  },
+  {
+   "ticker": "VRSN",
+   "sector": "Information Technology",
+   "rule": "D",
+   "entry": 330.67,
+   "stop": 305.87,
+   "stop_pct": -7.5,
+   "first_profit": 380.27,
+   "agree": [
+    "B",
+    "factor top 20%"
+   ],
+   "earnings": "2027-02-04",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 20
+  },
+  {
+   "ticker": "EOG",
+   "sector": "Energy",
+   "rule": "D",
+   "entry": 141.44,
+   "stop": 130.83,
+   "stop_pct": -7.5,
+   "first_profit": 162.66,
+   "agree": [
+    "C",
+    "RSI(14) oversold"
+   ],
+   "earnings": "2027-02-23",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 21
+  },
+  {
+   "ticker": "RCL",
+   "sector": "Consumer Discretionary",
+   "rule": "D",
+   "entry": 325.23,
+   "stop": 300.84,
+   "stop_pct": -7.5,
+   "first_profit": 374.01,
+   "agree": [
+    "C",
+    "factor top 20%"
+   ],
+   "earnings": "2027-01-26",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 22
+  },
+  {
+   "ticker": "ZBRA",
+   "sector": "Information Technology",
+   "rule": "D",
+   "entry": 328.8,
+   "stop": 304.14,
+   "stop_pct": -7.5,
+   "first_profit": 378.12,
+   "agree": [
+    "C"
+   ],
+   "earnings": "2027-02-09",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 23
+  },
+  {
+   "ticker": "CVLT",
+   "sector": "Information Technology",
+   "rule": "D",
+   "entry": 179.37,
+   "stop": 165.92,
+   "stop_pct": -7.5,
+   "first_profit": 206.28,
+   "agree": [
+    "B",
+    "factor top 20%"
+   ],
+   "earnings": "2027-01-26",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 24
+  },
+  {
+   "ticker": "NDSN",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 324.57,
+   "stop": 300.23,
+   "stop_pct": -7.5,
+   "first_profit": 373.26,
+   "agree": [
+    "B",
+    "factor top 20%"
+   ],
+   "earnings": "2027-02-17",
+   "status": "BLOCKED: RED light, STRONG setups only",
+   "rank": 25
+  }
+ ]
+}
