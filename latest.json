@@ -1,0 +1,447 @@
+{
+ "run_at": "2026-12-26 02:14:09 EET",
+ "data_date": "2026-12-24",
+ "bar_final": true,
+ "bar_note": "Prices are the finished US close of 2026-12-24.",
+ "light": {
+  "today": "YELLOW",
+  "prev_session": "YELLOW",
+  "QQQ": 680.84,
+  "QQQ_sma50": 671.76,
+  "QQQ_sma20": 656.12,
+  "SPY": 740.23,
+  "SPY_sma50": 736.45,
+  "QQQ_1d_pct": 0.53,
+  "VIX": 14.82,
+  "pending": false
+ },
+ "strong": [
+  "EXPD",
+  "AMGN",
+  "BDX",
+  "KNSL",
+  "ABNB",
+  "VLTO",
+  "CUBE",
+  "CCK"
+ ],
+ "setups": [
+  {
+   "ticker": "EXPD",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 202.91,
+   "stop": 187.69,
+   "stop_pct": -7.5,
+   "first_profit": 233.35,
+   "agree": [
+    "A",
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-16",
+   "status": "OK",
+   "rank": 1
+  },
+  {
+   "ticker": "AMGN",
+   "sector": "Health Care",
+   "rule": "D",
+   "entry": 476.44,
+   "stop": 440.71,
+   "stop_pct": -7.5,
+   "first_profit": 547.91,
+   "agree": [
+    "A",
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-02",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 2
+  },
+  {
+   "ticker": "BDX",
+   "sector": "Health Care",
+   "rule": "D",
+   "entry": 212.41,
+   "stop": 196.48,
+   "stop_pct": -7.5,
+   "first_profit": 244.27,
+   "agree": [
+    "A",
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-09",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 3
+  },
+  {
+   "ticker": "KNSL",
+   "sector": "Financials",
+   "rule": "D",
+   "entry": 407.71,
+   "stop": 377.13,
+   "stop_pct": -7.5,
+   "first_profit": 468.87,
+   "agree": [
+    "A",
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-11",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 4
+  },
+  {
+   "ticker": "ABNB",
+   "sector": "Consumer Discretionary",
+   "rule": "D",
+   "entry": 184.62,
+   "stop": 170.77,
+   "stop_pct": -7.5,
+   "first_profit": 212.31,
+   "agree": [
+    "A",
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-11",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 5
+  },
+  {
+   "ticker": "VLTO",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 117.65,
+   "stop": 108.83,
+   "stop_pct": -7.5,
+   "first_profit": 135.3,
+   "agree": [
+    "A",
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-02",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 6
+  },
+  {
+   "ticker": "CUBE",
+   "sector": "Real Estate",
+   "rule": "D",
+   "entry": 44.32,
+   "stop": 41.0,
+   "stop_pct": -7.5,
+   "first_profit": 50.97,
+   "agree": [
+    "A",
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-25",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 7
+  },
+  {
+   "ticker": "CCK",
+   "sector": "Materials",
+   "rule": "D",
+   "entry": 122.12,
+   "stop": 112.96,
+   "stop_pct": -7.5,
+   "first_profit": 140.44,
+   "agree": [
+    "A",
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-03",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 8
+  },
+  {
+   "ticker": "PAYX",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 112.92,
+   "stop": 104.45,
+   "stop_pct": -7.5,
+   "first_profit": 129.86,
+   "agree": [
+    "C",
+    "cycle up"
+   ],
+   "earnings": "2027-03-24",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 9
+  },
+  {
+   "ticker": "CLF",
+   "sector": "Materials",
+   "rule": "D",
+   "entry": 13.65,
+   "stop": 12.63,
+   "stop_pct": -7.5,
+   "first_profit": 15.7,
+   "agree": [
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-08",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 10
+  },
+  {
+   "ticker": "OMC",
+   "sector": "Communication Services",
+   "rule": "D",
+   "entry": 91.25,
+   "stop": 84.41,
+   "stop_pct": -7.5,
+   "first_profit": 104.94,
+   "agree": [
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-17",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 11
+  },
+  {
+   "ticker": "DIS",
+   "sector": "Communication Services",
+   "rule": "D",
+   "entry": 136.27,
+   "stop": 126.05,
+   "stop_pct": -7.5,
+   "first_profit": 156.71,
+   "agree": [
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-01",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 12
+  },
+  {
+   "ticker": "HCA",
+   "sector": "Health Care",
+   "rule": "D",
+   "entry": 515.47,
+   "stop": 476.81,
+   "stop_pct": -7.5,
+   "first_profit": 592.79,
+   "agree": [
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-01-26",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 13
+  },
+  {
+   "ticker": "ROIV",
+   "sector": "Health Care",
+   "rule": "D",
+   "entry": 43.62,
+   "stop": 40.35,
+   "stop_pct": -7.5,
+   "first_profit": 50.16,
+   "agree": [
+    "C",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-04",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 14
+  },
+  {
+   "ticker": "COR",
+   "sector": "Health Care",
+   "rule": "D",
+   "entry": 363.28,
+   "stop": 336.03,
+   "stop_pct": -7.5,
+   "first_profit": 417.77,
+   "agree": [
+    "B",
+    "factor top 20%",
+    "cycle up"
+   ],
+   "earnings": "2027-02-03",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 15
+  },
+  {
+   "ticker": "TTEK",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 35.01,
+   "stop": 32.38,
+   "stop_pct": -7.5,
+   "first_profit": 40.26,
+   "agree": [
+    "C"
+   ],
+   "earnings": "2027-01-27",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 16
+  },
+  {
+   "ticker": "ADP",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 317.59,
+   "stop": 293.77,
+   "stop_pct": -7.5,
+   "first_profit": 365.23,
+   "agree": [
+    "B",
+    "factor top 20%"
+   ],
+   "earnings": "2027-01-27",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 17
+  },
+  {
+   "ticker": "CRBG",
+   "sector": "Financials",
+   "rule": "D",
+   "entry": 32.95,
+   "stop": 30.48,
+   "stop_pct": -7.5,
+   "first_profit": 37.89,
+   "agree": [
+    "C"
+   ],
+   "earnings": "2027-02-08",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 18
+  },
+  {
+   "ticker": "DOCU",
+   "sector": "Information Technology",
+   "rule": "D",
+   "entry": 80.84,
+   "stop": 74.78,
+   "stop_pct": -7.5,
+   "first_profit": 92.97,
+   "agree": [
+    "C",
+    "factor top 20%"
+   ],
+   "earnings": "2027-03-16",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 19
+  },
+  {
+   "ticker": "RGA",
+   "sector": "Financials",
+   "rule": "D",
+   "entry": 250.33,
+   "stop": 231.56,
+   "stop_pct": -7.5,
+   "first_profit": 287.88,
+   "agree": [
+    "C",
+    "RSI(14) oversold"
+   ],
+   "earnings": "2027-02-11",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 20
+  },
+  {
+   "ticker": "GRMN",
+   "sector": "Consumer Discretionary",
+   "rule": "D",
+   "entry": 285.71,
+   "stop": 264.28,
+   "stop_pct": -7.5,
+   "first_profit": 328.57,
+   "agree": [
+    "B"
+   ],
+   "earnings": "2027-02-17",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 21
+  },
+  {
+   "ticker": "URI",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 1139.31,
+   "stop": 1053.86,
+   "stop_pct": -7.5,
+   "first_profit": 1310.21,
+   "agree": [
+    "B",
+    "factor top 20%"
+   ],
+   "earnings": "2027-01-27",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 22
+  },
+  {
+   "ticker": "NDSN",
+   "sector": "Industrials",
+   "rule": "D",
+   "entry": 326.45,
+   "stop": 301.97,
+   "stop_pct": -7.5,
+   "first_profit": 375.42,
+   "agree": [
+    "B"
+   ],
+   "earnings": "2027-02-17",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 23
+  },
+  {
+   "ticker": "EAT",
+   "sector": "Consumer Discretionary",
+   "rule": "D",
+   "entry": 219.72,
+   "stop": 203.24,
+   "stop_pct": -7.5,
+   "first_profit": 252.68,
+   "agree": [
+    "B"
+   ],
+   "earnings": "2027-01-27",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 24
+  },
+  {
+   "ticker": "SIRI",
+   "sector": "Communication Services",
+   "rule": "D",
+   "entry": 33.66,
+   "stop": 31.14,
+   "stop_pct": -7.5,
+   "first_profit": 38.71,
+   "agree": [
+    "B",
+    "factor top 20%"
+   ],
+   "earnings": "2027-02-04",
+   "status": "BLOCKED: position limit 3 (YELLOW) incl. 2 held",
+   "rank": 25
+  }
+ ]
+}
